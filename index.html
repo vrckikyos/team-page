@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- Stellar 홈페이지 샘플 (2026-12-04 17:51 KST 생성) -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stellar | 버추얼 MCN</title>
+  <meta name="description" content="버추얼 스트리머 MCN Stellar(스텔라) 공식 홈페이지 - 소속 크리에이터, 지원 프로그램, 오디션 안내" />
+  <meta property="og:title" content="Stellar | 버추얼 MCN" />
+  <meta property="og:description" content="별처럼 빛나는 버추얼 크리에이터의 무대" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#06061a" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+:root {
+  /* 배경: 거의 검정에 가까운 밤하늘 */
+  --bg: #06061a;
+  --bg-2: #0d0d28;
+  --card: rgba(169, 181, 246, 0.05);
+  --line: rgba(169, 181, 246, 0.14);
+  --text: #eef0ff;
+  --muted: #a3a8cf;
+  /* 로고 색상 (위 → 아래 그라데이션) */
+  --sky: #97caf5;
+  --peri: #a9b5f6;
+  --lav: #c19bf8;
+  --grad: linear-gradient(90deg, var(--sky), var(--peri), var(--lav));
+  --on-accent: #0b0a24; /* 파스텔 버튼 위 글자색 */
+  --p1: var(--lav);
+  --p2: var(--sky);
+  --p3: var(--peri);
+  --radius: 18px;
+  --maxw: 1180px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  font-family: "Pretendard", system-ui, -apple-system, "Malgun Gothic", sans-serif;
+  background: radial-gradient(1100px 750px at 85% -10%, rgba(151, 202, 245, 0.13) 0%, transparent 60%),
+              radial-gradient(900px 700px at -10% 35%, rgba(193, 155, 248, 0.12) 0%, transparent 55%),
+              var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+
+#starfield { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+.container { width: min(var(--maxw), 92%); margin: 0 auto; }
+.section { padding: 110px 0; }
+.eyebrow { font-size: 0.8rem; letter-spacing: 0.25em; color: var(--p1); font-weight: 700; margin-bottom: 10px; }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1.25; margin-bottom: 18px; }
+h3 { font-size: 1.15rem; }
+.lead { color: var(--muted); font-size: 1.05rem; max-width: 640px; margin-bottom: 36px; }
+.muted { color: var(--muted); font-size: 0.85rem; }
+.grad {
+  background: var(--grad);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* 버튼 */
+.btn {
+  display: inline-block; padding: 14px 28px; border-radius: 999px; font-weight: 700;
+  background: linear-gradient(90deg, var(--sky), var(--lav)); color: var(--on-accent);
+  box-shadow: 0 8px 30px rgba(169, 181, 246, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(193, 155, 248, 0.45); }
+.btn-ghost { background: transparent; border: 1px solid var(--line); box-shadow: none; color: var(--text); }
+.btn-ghost:hover { border-color: var(--sky); box-shadow: none; }
+.btn-sm { padding: 8px 18px; font-size: 0.9rem; }
+
+/* 헤더 */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 4%; transition: background 0.3s, padding 0.3s;
+}
+.nav.scrolled { background: rgba(6, 6, 26, 0.82); backdrop-filter: blur(12px); padding: 10px 4%; border-bottom: 1px solid var(--line); }
+.logo { display: inline-flex; align-items: center; gap: 10px; }
+.logo-mark { width: 36px; height: 36px; object-fit: contain; filter: drop-shadow(0 0 8px rgba(151, 202, 245, 0.45)); }
+.logo-text { height: 20px; width: auto; filter: drop-shadow(0 0 6px rgba(151, 202, 245, 0.35)); }
+.nav-links { display: flex; align-items: center; gap: 28px; font-weight: 600; }
+.nav-links a:not(.btn):hover { color: var(--p2); }
+.nav-toggle { display: none; background: none; border: 0; color: var(--text); font-size: 1.6rem; cursor: pointer; }
+
+/* 히어로 */
+.hero { min-height: 100vh; display: grid; place-items: center; text-align: center; position: relative; padding: 120px 0 80px; }
+.hero-title { line-height: 0; }
+.hero-logo { width: min(340px, 62vw); height: auto; margin: 0 auto;
+  filter: drop-shadow(0 0 28px rgba(151, 202, 245, 0.35)) drop-shadow(0 0 60px rgba(193, 155, 248, 0.25));
+  animation: float 6s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) { .hero-logo { animation: none; } }
+.hero-tagline { font-size: clamp(1.1rem, 2.4vw, 1.5rem); color: var(--muted); margin: 20px 0 40px; }
+.hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.scroll-hint { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); color: var(--muted);
+  font-size: 1.4rem; animation: bob 2s infinite; }
+@keyframes bob { 50% { transform: translate(-50%, 8px); } }
+
+/* 소개 */
+.about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+.stat strong { display: block; font-size: 2.2rem; font-weight: 800; }
+.stat span { color: var(--muted); font-size: 0.95rem; }
+.stat .stat-note { display: block; margin-top: 6px; font-size: 0.72rem; color: var(--muted); opacity: 0.75; }
+
+/* 그리드 / 카드 */
+.grid { display: grid; gap: 22px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+
+/* 필터 */
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 32px; }
+.chip { padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); background: transparent;
+  color: var(--text); cursor: pointer; font: inherit; font-weight: 600; transition: 0.2s; }
+.chip:hover { border-color: var(--p1); }
+.chip.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+/* 크리에이터 카드 */
+.creators-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.creator {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+  display: flex; flex-direction: column; transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+.creator:hover { transform: translateY(-6px); border-color: var(--accent);
+  box-shadow: 0 16px 40px -12px var(--accent); }
+.creator-photo { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--bg-2);
+  /* 배경이 투명한 캐릭터 사진 뒤에 크리에이터 색 빛 (기본 이미지와 같은 느낌) */
+  background: radial-gradient(75% 75% at 50% 35%, color-mix(in srgb, var(--accent, #97caf5) 80%, transparent), #120d2b); }
+.creator-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.creator:hover .creator-photo img { transform: scale(1.05); }
+.creator-photo::after { content: ""; position: absolute; inset: auto 0 0 0; height: 40%;
+  background: linear-gradient(transparent, rgba(10, 8, 32, 0.85)); }
+.gen { position: absolute; top: 12px; left: 12px; z-index: 1; font-size: 0.75rem; font-weight: 700;
+  background: rgba(0, 0, 0, 0.5); border: 1px solid var(--accent); padding: 3px 10px; border-radius: 999px; }
+.creator-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.creator-body h3 { font-size: 1.3rem; }
+.creator-body h3 small { font-size: 0.85rem; color: var(--accent); font-weight: 600; margin-left: 4px; }
+.intro { color: var(--muted); font-size: 0.93rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span { font-size: 0.78rem; color: var(--accent); background: rgba(255, 255, 255, 0.06); padding: 2px 9px; border-radius: 6px; }
+.schedule { font-size: 0.88rem; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+.badge { font-size: 0.78rem; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+  background: var(--bg); color: var(--fg); transition: opacity 0.2s; }
+.badge:hover { opacity: 0.8; }
+
+/* 지원 프로그램 */
+.services-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.service .icon { font-size: 2rem; line-height: 1.2; height: 2.4rem; margin-bottom: 14px; display: flex; align-items: center; }
+.service .icon svg { width: 2.6rem; height: auto; }
+.service h3 { margin-bottom: 8px; }
+.service p { color: var(--muted); font-size: 0.93rem; }
+.service:hover { border-color: var(--p1); }
+
+/* 협업사 */
+/* PC: 한 줄에 4개 / 태블릿·휴대폰: 한 줄에 2개 */
+.partners-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1100px) { .partners-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.partner { display: flex; align-items: center; gap: 20px; transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s; }
+.partner:hover { transform: translateY(-4px); border-color: var(--sky); box-shadow: 0 14px 36px -14px rgba(151, 202, 245, 0.55); }
+.partner-mark { flex: none; width: 72px; height: 72px; border-radius: 18px; display: grid; place-items: center; overflow: hidden;
+  background: linear-gradient(135deg, rgba(151, 202, 245, 0.22), rgba(193, 155, 248, 0.22)); border: 1px solid var(--line); }
+.partner-mark span { font-size: 1.5rem; font-weight: 800; letter-spacing: 0.02em;
+  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.partner-mark.has-logo { background: #fff; }
+.partner-mark img { width: 100%; height: 100%; object-fit: contain; padding: 8px; }
+.partner-mark.fill img { padding: 0; object-fit: cover; }
+.partner-body { min-width: 0; }
+.partner-cat { font-size: 0.8rem; font-weight: 700; color: var(--sky); margin-bottom: 2px; }
+.partner h3 { font-size: 1.2rem; }
+.partner h3 small { font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-left: 4px; }
+.partner-link { margin-top: 6px; font-size: 0.85rem; color: var(--muted); overflow-wrap: anywhere; }
+/* 4칸일 때는 카드가 좁아서 로고를 위, 글자를 아래로 배치 */
+.partner { padding: 22px; }
+@media (min-width: 1101px), (max-width: 600px) {
+  .partner { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .partner-mark { width: 60px; height: 60px; border-radius: 15px; }
+}
+@media (max-width: 600px) {
+  .partner { padding: 16px; }
+  .partner h3 { font-size: 1.05rem; }
+  .partner-link { font-size: 0.78rem; }
+}
+.partner:hover .partner-link { color: var(--lav); }
+
+/* 소식 */
+.news-list { list-style: none; border-top: 1px solid var(--line);
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--peri) transparent; }
+/* 아래쪽 흐림 처리 (맨 아래까지 스크롤하면 사라짐) */
+.news-list.has-more:not(.at-end) {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade, 60px)), transparent);
+          mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade, 60px)), transparent);
+}
+.news-list::-webkit-scrollbar { width: 6px; }
+.news-list::-webkit-scrollbar-thumb { background: var(--peri); border-radius: 3px; }.news-list li { display: grid; grid-template-columns: 120px 80px 1fr; gap: 16px; align-items: center;
+  padding: 20px 4px; border-bottom: 1px solid var(--line); }
+.news-list time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.news-list .cat { font-size: 0.8rem; font-weight: 700; color: var(--p2); }
+.news-list .title { font-weight: 600; }
+
+/* 오디션 */
+.audition { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center;
+  background: linear-gradient(135deg, rgba(151, 202, 245, 0.12), rgba(193, 155, 248, 0.14));
+  border: 1px solid var(--line); border-radius: 28px; padding: 56px; }
+.checklist { list-style: none; margin-bottom: 32px; display: grid; gap: 10px; }
+.checklist li::before { content: "✦"; color: var(--p2); margin-right: 10px; }
+.steps { list-style: none; display: grid; gap: 14px; }
+.steps li { background: rgba(10, 8, 32, 0.6); border: 1px solid var(--line); border-radius: 14px;
+  padding: 18px 22px; font-weight: 700; display: flex; align-items: center; gap: 16px; }
+.steps .num { font-size: 0.75rem; color: var(--p1); letter-spacing: 0.1em; }
+
+/* 영상 — 오른쪽에서 왼쪽으로 흐르는 줄 */
+.videos-section .lead { margin-bottom: 28px; }
+.video-rows { display: grid; gap: 12px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.video-row { overflow: hidden; padding: 4px 0; }
+.video-row-label { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; color: var(--lav); }
+.video-row + .video-row-label { margin-top: 18px; }
+/* 움직임은 main.js 가 처리 (보이는 카드만 두고 계속 이어 붙임) */
+.video-track { position: relative; display: flex; gap: 16px; width: max-content; will-change: transform; }
+
+.video-card { flex: none; width: 260px; display: flex; flex-direction: column; text-align: left; cursor: pointer;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; padding: 0;
+  color: var(--text); font: inherit; transition: border-color 0.2s, transform 0.2s; }
+.video-card:hover, .video-card:focus-visible { border-color: var(--sky); transform: translateY(-3px); outline: none; }
+.video-thumb { position: relative; display: block; aspect-ratio: 16 / 9; background: var(--bg-2); }
+.video-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.video-play { position: absolute; left: 50%; top: 50%; width: 52px; height: 36px; transform: translate(-50%, -50%);
+  border-radius: 10px; background: rgba(6, 6, 26, 0.72); transition: background 0.2s; }
+.video-play::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-35%, -50%);
+  border-style: solid; border-width: 8px 0 8px 13px; border-color: transparent transparent transparent #fff; }
+.video-card:hover .video-play { background: #ff0033; }
+.video-meta { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 14px; }
+.video-channel { font-size: 0.75rem; font-weight: 700; color: var(--sky); }
+.video-title { font-size: 0.9rem; font-weight: 600; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical; overflow: hidden; min-height: 2.8em; word-break: break-all; }
+.video-date { font-size: 0.72rem; color: var(--muted); }
+/* 숏폼(쇼츠): 세로 카드 */
+.video-card.short { width: 170px; }
+.video-card.short .video-thumb { aspect-ratio: 9 / 16; }
+.video-card.short .video-meta { padding: 10px 12px 12px; }
+.video-card.short .video-title { font-size: 0.85rem; }
+
+/* 영상 재생 창 */
+.video-modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; }
+.video-modal[hidden] { display: none; }
+.video-modal-backdrop { position: absolute; inset: 0; background: rgba(3, 3, 14, 0.85); backdrop-filter: blur(6px); }
+.video-modal-box { position: relative; width: min(960px, 100%); background: var(--bg-2); border: 1px solid var(--line);
+  border-radius: 16px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6); }
+.video-frame { aspect-ratio: 16 / 9; background: #000; border-radius: 16px 16px 0 0; overflow: hidden; }
+.video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+/* 쇼츠는 세로 화면으로 재생 */
+.video-modal.is-short .video-modal-box { width: min(380px, 100%, calc((100vh - 220px) * 9 / 16)); }
+.video-modal.is-short .video-frame { aspect-ratio: 9 / 16; }
+.video-modal-info { padding: 14px 18px 18px; }
+.video-modal-channel { font-size: 0.8rem; font-weight: 700; color: var(--sky); }
+.video-modal-info h3 { font-size: 1.05rem; margin-top: 2px; }
+.video-modal-close { position: absolute; top: -48px; right: 0; z-index: 1; width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid var(--line); background: rgba(6, 6, 26, 0.8); color: var(--text); font-size: 1rem; cursor: pointer; }
+.video-modal-close:hover { border-color: var(--sky); }
+body.modal-open { overflow: hidden; }
+
+@media (max-width: 600px) {
+  .video-card { width: 210px; }
+  .video-card.short { width: 140px; }
+  .video-modal { padding: 60px 10px 10px; }
+}
+/* 움직임 줄이기 설정을 켠 사용자: 흐르지 않고 손으로 넘겨 보기 */
+@media (prefers-reduced-motion: reduce) {
+  .video-row { overflow-x: auto; }
+}
+
+/* 문의 */
+.contact-grid { grid-template-columns: 1fr 1fr; }
+.contact-grid p { color: var(--muted); margin: 6px 0 16px; }
+.mail { color: var(--p3); font-weight: 700; word-break: break-all; }
+.mail:hover { text-decoration: underline; }
+
+/* 푸터 */
+.footer { border-top: 1px solid var(--line); padding: 40px 0; background: rgba(0, 0, 0, 0.25); }
+.footer-inner { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap; }
+.footer-inner .muted { margin-top: 6px; }
+.footer-social { display: flex; gap: 18px; font-weight: 600; }
+.footer-social a:hover { color: var(--p2); }
+
+/* 등장 애니메이션 */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+.creator.reveal.in:hover { transform: translateY(-6px); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* 반응형 */
+@media (max-width: 860px) {
+  .section { padding: 80px 0; }
+  .about, .audition { grid-template-columns: 1fr; gap: 36px; }
+  .audition { padding: 32px 24px; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .nav-toggle { display: block; }
+  .nav-links { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0;
+    background: rgba(6, 6, 26, 0.97); border-bottom: 1px solid var(--line); display: none; padding: 10px 0 20px; }
+  .nav-links.open { display: flex; }
+  .nav-links a { padding: 12px; }
+  .nav { background: rgba(6, 6, 26, 0.82); backdrop-filter: blur(12px); }
+  .news-list li { grid-template-columns: 1fr; gap: 4px; }
+}
+
+/* ===== 샘플: 가상 회사 글자 로고 ===== */
+.fake-mark { font-size: 1.6rem; line-height: 1; color: var(--sky); text-shadow: 0 0 12px rgba(151, 202, 245, 0.6); }
+.fake-wordmark { font-weight: 800; font-size: 1.15rem; letter-spacing: 0.22em;
+  background: linear-gradient(90deg, var(--sky), var(--lav)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.fake-hero-logo { display: inline-flex; flex-direction: column; align-items: center; gap: 10px; line-height: 1.1;
+  animation: float 6s ease-in-out infinite; filter: drop-shadow(0 0 28px rgba(151, 202, 245, 0.35)); }
+.fake-hero-star { font-size: clamp(4rem, 12vw, 7rem); color: var(--sky); text-shadow: 0 0 30px rgba(193, 155, 248, 0.6); }
+.fake-hero-name { font-size: clamp(2.6rem, 8vw, 4.6rem); font-weight: 800; letter-spacing: 0.18em;
+  background: linear-gradient(90deg, var(--sky), var(--peri), var(--lav)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.fake-hero-sub { font-size: clamp(0.75rem, 1.6vw, 1rem); font-weight: 600; letter-spacing: 0.3em; color: var(--peri); }
+@media (prefers-reduced-motion: reduce) { .fake-hero-logo { animation: none; } }
+/* ===== 샘플: 가린 영역 ===== */
+.sample-mask { position: relative; }
+.sample-mask > * { filter: blur(9px); opacity: 0.7; user-select: none; }
+.sample-mask::after { content: "샘플에서는 가려진 영역입니다"; position: absolute; inset: 0; display: grid; place-items: center;
+  font-weight: 700; font-size: 0.95rem; color: #fff; letter-spacing: 0.02em; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8); z-index: 2; }
+.sample-blur { filter: blur(6px); user-select: none; }
+.video-thumb img { display: none; }   /* 가짜 영상이라 썸네일 없음 */
+</style>
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <!-- ===== 헤더 ===== -->
+  <header class="nav" id="nav">
+    <a href="#home" class="logo" aria-label="Stellar 홈으로">
+      <span class="fake-mark" aria-hidden="true">✦</span>
+      <span class="fake-wordmark">STELLAR</span>
+    </a>
+    <button class="nav-toggle" aria-label="메뉴 열기" id="navToggle">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">소개</a>
+      <a href="#creators">크리에이터</a>
+      <a href="#services">지원 프로그램</a>
+      <a href="#partners">협업사</a>
+      <a href="#news">소식</a>
+      <a href="#audition">오디션</a>
+      <a href="#videos">영상</a>
+      <a href="#contact" class="btn btn-sm">문의하기</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== 히어로 ===== -->
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <h1 class="hero-title">
+          <span class="fake-hero-logo"><span class="fake-hero-star" aria-hidden="true">✦</span><span class="fake-hero-name">STELLAR</span><span class="fake-hero-sub">VIRTUAL ENTERTAINMENT</span></span>
+        </h1>
+        <p class="hero-tagline" data-site="tagline"></p>
+        <div class="hero-cta">
+          <a href="#creators" class="btn">크리에이터 보기</a>
+          <a href="#audition" class="btn btn-ghost">오디션 지원</a>
+        </div>
+      </div>
+      <a href="#about" class="scroll-hint" aria-label="아래로">↓</a>
+    </section>
+
+    <!-- ===== 소개 ===== -->
+    <section class="section" id="about">
+      <div class="container about">
+        <div>
+          <p class="eyebrow">ABOUT US</p>
+          <h2>크리에이터는 방송에만,<br />나머지는 <span class="grad">Stellar</span>가.</h2>
+          <p class="lead" data-site="description"></p>
+        </div>
+        <div class="stats" id="stats"></div>
+      </div>
+    </section>
+
+    <!-- ===== 크리에이터 ===== -->
+    <section class="section" id="creators">
+      <div class="container">
+        <p class="eyebrow">CREATORS</p>
+        <h2>소속 크리에이터</h2>
+        <div class="filters" id="filters" role="tablist" aria-label="플랫폼 필터"></div>
+        <div class="grid creators-grid" id="creatorsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== 지원 프로그램 ===== -->
+    <section class="section" id="services">
+      <div class="container">
+        <p class="eyebrow">WHAT WE PROVIDE</p>
+        <h2>Stellar가 제공하는 것</h2>
+        <p class="lead">방송, 유튜브, 콘텐츠 기획 등 크리에이터가 혼자 생각하고 감당해야 하는 일을 Stellar가 함께합니다.</p>
+        <div class="grid services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== 협업사 ===== -->
+    <section class="section" id="partners">
+      <div class="container">
+        <p class="eyebrow">PARTNERS</p>
+        <h2>협업사</h2>
+        <p class="lead">Stellar 크리에이터의 방송과 활동을 함께 만들어가는 파트너입니다.</p>
+        <div class="grid partners-grid" id="partnersGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== 소식 ===== -->
+    <section class="section" id="news">
+      <div class="container">
+        <p class="eyebrow">NEWS</p>
+        <h2>새 소식</h2>
+        <ul class="news-list" id="newsList"></ul>
+      </div>
+    </section>
+
+    <!-- ===== 오디션 ===== -->
+    <section class="section" id="audition">
+      <div class="container audition">
+        <div>
+          <p class="eyebrow">AUDITION</p>
+          <h2>다음 별이 되어주세요</h2>
+          <p class="lead">Stellar와 함께 빛날 버추얼 크리에이터를 상시 모집합니다.</p>
+          <ul class="checklist" id="auditionReq"></ul>
+          <a class="btn" id="auditionBtn" target="_blank" rel="noopener">지원서 작성하기 →</a>
+        </div>
+        <ol class="steps" id="auditionSteps"></ol>
+      </div>
+    </section>
+
+    <!-- ===== 문의 ===== -->
+    <section class="section" id="contact">
+      <div class="container contact">
+        <p class="eyebrow">CONTACT</p>
+        <h2>문의하기</h2>
+        <div class="grid contact-grid">
+          <div class="card">
+            <h3>일반 문의</h3>
+            <p>크리에이터·팬 문의, 기타 안내</p>
+            <a class="mail" id="mailGeneral"></a>
+          </div>
+          <div class="card">
+            <h3>비즈니스 · 광고 제휴</h3>
+            <p>광고, 브랜드 콜라보, 행사 섭외</p>
+            <a class="mail" id="mailBiz"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ===== 영상 (videos.json, 매일 자동 갱신) ===== -->
+    <section class="section videos-section" id="videos" hidden>
+      <div class="container">
+        <p class="eyebrow">STELLAR ON YOUTUBE</p>
+        <h2>Stellar의 활동</h2>
+        <p class="lead">Stellar의 소속 크리에이터는 다양한 유튜브 활동도 함께합니다.</p>
+      </div>
+      <div class="video-rows" id="videoRows"></div>
+    </section>
+  </main>
+
+  <!-- 영상 재생 창 -->
+  <div class="video-modal" id="videoModal" hidden role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+    <div class="video-modal-backdrop" data-close></div>
+    <div class="video-modal-box">
+      <button class="video-modal-close" type="button" aria-label="닫기" data-close>✕</button>
+      <div class="video-frame" id="videoFrame"></div>
+      <div class="video-modal-info">
+        <p class="video-modal-channel" id="videoModalChannel"></p>
+        <h3 id="videoModalTitle"></h3>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="#home" class="logo" aria-label="Stellar 홈으로">
+          <span class="fake-mark" aria-hidden="true">✦</span>
+          <span class="fake-wordmark">STELLAR</span>
+        </a>
+        <p class="muted" id="footerInfo"></p>
+        <p class="muted">© <span id="year"></span> <span data-site="name"></span>. All rights reserved.</p>
+      </div>
+      <div class="footer-social" id="footerSocial"></div>
+    </div>
+  </footer>
+
+  <script>
+window.__EMBED__={"followers.json":{"updatedAt":"2026-12-04T14:55:57+09:00","total":24381},"videos.json":{"updatedAt":"2026-12-04T15:04:48+09:00","videos":[{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":false,"publishedAt":"2026-12-03T15:54:30Z"},{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":false,"publishedAt":"2026-12-01T08:00:39Z"},{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":false,"publishedAt":"2026-11-30T19:12:37Z"},{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":false,"publishedAt":"2026-11-29T10:57:23Z"},{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":false,"publishedAt":"2026-11-28T04:36:29Z"},{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":false,"publishedAt":"2026-11-26T04:26:58Z"},{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":false,"publishedAt":"2026-11-25T05:00:30Z"},{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":false,"publishedAt":"2026-11-24T18:57:32Z"},{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":false,"publishedAt":"2026-11-24T09:00:38Z"},{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":false,"publishedAt":"2026-11-24T02:34:37Z"},{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":false,"publishedAt":"2026-11-22T12:08:41Z"},{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":false,"publishedAt":"2026-11-22T08:08:45Z"},{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":false,"publishedAt":"2026-11-21T20:39:03Z"},{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":false,"publishedAt":"2026-11-20T09:00:06Z"},{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":false,"publishedAt":"2026-11-19T04:13:37Z"},{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":false,"publishedAt":"2026-11-17T11:30:33Z"},{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":true,"publishedAt":"2026-11-30T03:00:26Z"},{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":true,"publishedAt":"2026-11-27T09:00:08Z"},{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":true,"publishedAt":"2026-11-24T09:00:15Z"},{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":true,"publishedAt":"2026-11-22T09:00:05Z"},{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":true,"publishedAt":"2026-11-22T03:00:28Z"},{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":true,"publishedAt":"2026-11-21T09:00:19Z"},{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":true,"publishedAt":"2026-11-20T02:30:35Z"},{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":true,"publishedAt":"2026-11-18T09:00:22Z"},{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":true,"publishedAt":"2026-11-17T11:38:08Z"},{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":true,"publishedAt":"2026-11-17T03:00:38Z"},{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":true,"publishedAt":"2026-11-16T09:00:29Z"},{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":true,"publishedAt":"2026-11-10T09:00:38Z"},{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":true,"publishedAt":"2026-11-10T09:00:07Z"},{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":true,"publishedAt":"2026-11-08T04:00:16Z"},{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":true,"publishedAt":"2026-11-07T09:00:26Z"},{"id":"","title":"영상 제목이 들어갑니다","channel":"스트리머","short":true,"publishedAt":"2026-11-07T03:00:00Z"}]}};
+(function () {
+  var orig = window.fetch;
+  window.fetch = function (url) {
+    var key = String(url).split("?")[0];
+    if (window.__EMBED__ && Object.prototype.hasOwnProperty.call(window.__EMBED__, key)) {
+      return Promise.resolve(new Response(JSON.stringify(window.__EMBED__[key]), { headers: { "Content-Type": "application/json" } }));
+    }
+    return orig.apply(this, arguments);
+  };
+})();
+</script>
+  <script>
+/* =========================================================
+ *  Stellar 홈페이지 데이터 파일
+ *  ---------------------------------------------------------
+ *  홈페이지 내용은 대부분 이 파일만 수정하면 바뀝니다.
+ *  (HTML/CSS를 몰라도 글자만 바꾸면 됩니다)
+ *
+ *  ▸ 스트리머 사진: images/streamers/ 폴더에 넣고 photo 경로를 적으세요.
+ *    photo 를 "" 로 비워두면 자동으로 별 모양 기본 이미지가 표시됩니다.
+ *  ▸ 플랫폼 키: chzzk, soop, youtube, twitch, x, instagram, tiktok, cafe
+ * ========================================================= */
+
+const SITE = {
+  name: "Stellar",
+  nameKo: "스텔라",
+  tagline: "별처럼 빛나는 버추얼 크리에이터의 무대",
+  description:
+    "Stellar는 버추얼 스트리머가 오직 '방송'에만 집중할 수 있도록 기술·디자인·운영·비즈니스 전반을 함께하는 버추얼 MCN입니다.",
+  email: "example@example.com",
+  businessEmail: "example@example.com",
+  auditionForm: "#",
+  socials: {
+    x: "#",
+    youtube: "#",
+    cafe: "#",
+    instagram: "#",
+  },
+  // 하단 사업자 정보 (필요 시 작성)
+  footerInfo: "",
+};
+
+const STATS = [
+  { value: "8", label: "소속 크리에이터" },
+  { value: "2", label: "활동 플랫폼" },
+  // 누적 팔로워는 followers.json(매일 자동 갱신)의 합계로 자동 교체됩니다. 아래 값은 불러오기 실패 시 표시용.
+  { value: "24K+", label: "누적 팔로워", key: "followers" },
+  { value: "24/7", label: "운영 지원" },
+];
+
+// 소속 크리에이터
+//  - photo: images/streamers/ 폴더에 사진을 넣고 경로를 적으세요. 비워두면 기본 이미지가 나옵니다.
+//  - intro(소개), tags(태그), schedule(방송 시간)은 비워두면 카드에서 자동으로 숨겨집니다.
+//  - 팔로워 자동 집계 대상은 followers-config.json 에서 따로 관리합니다.
+const STREAMERS = [
+  {
+    name: "스트리머 A",
+    nameEn: "Streamer A",
+    photo: "",
+    color: "#97caf5",
+    intro: "",
+    tags: [],
+    schedule: "",
+    platforms: [
+      { type: "soop", url: "#" },
+      { type: "youtube", url: "#" },
+    ],
+  },
+  {
+    name: "스트리머 B",
+    nameEn: "Streamer B",
+    photo: "",
+    color: "#a9b5f6",
+    intro: "",
+    tags: [],
+    schedule: "",
+    platforms: [
+      { type: "soop", url: "#" },
+      { type: "youtube", url: "#" },
+    ],
+  },
+  {
+    name: "스트리머 C",
+    nameEn: "Streamer C",
+    photo: "",
+    color: "#c19bf8",
+    intro: "",
+    tags: [],
+    schedule: "",
+    platforms: [
+      { type: "soop", url: "#" },
+      { type: "youtube", url: "#" },
+    ],
+  },
+  {
+    name: "스트리머 D",
+    nameEn: "Streamer D",
+    photo: "",
+    color: "#7fd3e8",
+    intro: "",
+    tags: [],
+    schedule: "",
+    platforms: [
+      { type: "chzzk", url: "#" },
+      { type: "youtube", url: "#" },
+    ],
+  },
+  {
+    name: "스트리머 E",
+    nameEn: "Streamer E",
+    photo: "",
+    color: "#8fb8ff",
+    intro: "",
+    tags: [],
+    schedule: "",
+    platforms: [
+      { type: "chzzk", url: "#" },
+      { type: "youtube", url: "#" },
+    ],
+  },
+  {
+    name: "스트리머 F",
+    nameEn: "Streamer F",
+    photo: "",
+    color: "#b7a6ff",
+    intro: "",
+    tags: [],
+    schedule: "",
+    platforms: [
+      { type: "chzzk", url: "#" },
+      { type: "youtube", url: "#" },
+    ],
+  },
+  {
+    name: "스트리머 G",
+    nameEn: "Streamer G",
+    photo: "",
+    color: "#d8a8f5",
+    intro: "",
+    tags: [],
+    schedule: "",
+    platforms: [
+      { type: "chzzk", url: "#" },
+      { type: "youtube", url: "#" },
+    ],
+  },
+  {
+    name: "스트리머 H",
+    nameEn: "Streamer H",
+    photo: "",
+    color: "#9aa7ff",
+    intro: "",
+    tags: [],
+    schedule: "",
+    platforms: [
+      { type: "chzzk", url: "#" },
+      { type: "youtube", url: "#" },
+    ],
+  },
+];
+
+// 회사가 제공하는 지원 항목
+const SERVICES = [
+  {
+    icon: "youtube",
+    title: "유튜브 컨설팅",
+    desc: "유튜브 편집 및 성장 방향성 관리를 통해 방송 콘텐츠와 직접 연결된 피드백을 제공합니다.",
+  },
+  {
+    icon: "🎙️",
+    title: "녹음 · 믹싱 지원",
+    desc: "수원 소재의 전문 PD님이 직접 디렉팅, 믹싱, 레코딩이 가능한 녹음실을 무료 또는 합리적인 가격에 제공합니다.",
+  },
+  {
+    icon: "📢",
+    title: "광고 · 브랜드 협업",
+    desc: "게임사·브랜드 광고를 직접 연결하고 계약·정산까지 회사가 대행합니다.",
+  },
+  {
+    icon: "🤝",
+    title: "합방 · 콘텐츠 기획",
+    desc: "소속 크리에이터 간 합동 방송, 시즌 이벤트, 오프라인 행사를 정기적으로 기획합니다.",
+  },
+  {
+    icon: "🛡️",
+    title: "법률 · 멘탈 케어",
+    desc: "악성 댓글·저작권 대응, 정기 상담 프로그램으로 크리에이터를 보호합니다.",
+  },
+  {
+    icon: "🛍️",
+    title: "굿즈 제작",
+    desc: "협업기업을 통한 굿즈 생산, MOQ관리를 지원합니다.",
+  },
+  {
+    icon: "📊",
+    title: "데이터 · 성장 컨설팅",
+    desc: "방송 통계 분석과 1:1 매니저 피드백으로 맞춤형 성장 전략을 제시합니다.",
+  },
+];
+
+// 협업사 — logo 에 이미지 경로를 넣으면 로고가, 비워두면 이름 첫 글자가 표시됩니다 (로고 파일은 images/partners/ 에)
+const PARTNERS = [
+  {
+    name: "협업사 A",
+    nameEn: "",
+    category: "협업 분야",
+    url: "#",
+  },
+  {
+    name: "협업사 B",
+    nameEn: "",
+    category: "협업 분야",
+    url: "#",
+  },
+  {
+    name: "협업사 C",
+    nameEn: "",
+    category: "협업 분야",
+    url: "#",
+  },
+  {
+    name: "협업사 D",
+    nameEn: "",
+    category: "협업 분야",
+    url: "#",
+  },
+];
+
+// 공지 / 뉴스 — 최신 소식을 맨 위에 추가하세요
+const NEWS = [
+  { date: "2026.09", category: "데뷔", title: "새 소식 제목이 들어갑니다" },
+  { date: "2026.08", category: "공지", title: "새 소식 제목이 들어갑니다" },
+  { date: "2025.08", category: "이벤트", title: "새 소식 제목이 들어갑니다" },
+  { date: "2025.07", category: "데뷔", title: "새 소식 제목이 들어갑니다" },
+  { date: "2025.05", category: "데뷔", title: "새 소식 제목이 들어갑니다" },
+  { date: "2025.03", category: "데뷔", title: "새 소식 제목이 들어갑니다" },
+  { date: "2025.03", category: "론칭", title: "새 소식 제목이 들어갑니다" },
+];
+
+// 오디션 지원 자격 / 절차
+const AUDITION = {
+  requirements: [
+    "만 19세 이상 여성, 주 3회 이상 방송 가능하신 분",
+    "서브컬쳐에 이해도가 높으신 분",
+    "노래·게임·토크 등 자신만의 강점이 있으신 분",
+    "본인의 방송에 적극적으로 투자할 의향이 있으신 분",
+  ],
+  steps: ["서류 접수", "영상/방송 심사", "오프라인 면접", "계약 및 데뷔 준비"],
+};
+
+</script>
+  <script>
+/* Stellar 홈페이지 렌더링 스크립트 — 내용 수정은 data.js 에서 하세요 */
+
+/* ---------- 페이지를 열면 항상 맨 위에서 시작 ----------
+   브라우저가 이전에 보던 위치를 기억해 그 자리로 가는 것을 끔.
+   단, #audition 처럼 특정 섹션 주소를 처음 열었을 때는 그 섹션으로 이동 (새로고침·뒤로가기는 맨 위) */
+(function startAtTop() {
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  const nav = performance.getEntriesByType("navigation")[0];
+  const type = nav ? nav.type : "navigate";
+  if (location.hash && type === "navigate") return;
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  let touched = false; // 사용자가 이미 스크롤을 시작했으면 다시 끌어올리지 않음
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach((e) =>
+    window.addEventListener(e, () => (touched = true), { once: true, passive: true }));
+  const top = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  top();
+  window.addEventListener("load", () => { if (!touched) top(); }, { once: true });
+})();
+
+// 메뉴·버튼(#소개, #오디션 …)을 눌러도 주소창에 #가 붙지 않게: 나중에 주소로 다시 열었을 때 중간부터 뜨지 않도록
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const id = a.getAttribute("href").slice(1);
+  const target = id ? document.getElementById(id) : null;
+  if (!target && id) return;
+  e.preventDefault();
+  if (id === "home" || !target) window.scrollTo({ top: 0 });
+  else target.scrollIntoView();
+});
+
+const PLATFORMS = {
+  chzzk:     { label: "CHZZK",     color: "#00ffa3", text: "#04140d" },
+  soop:      { label: "SOOP",      color: "#2f6bff", text: "#fff" },
+  youtube:   { label: "YouTube",   color: "#ff0033", text: "#fff" },
+  twitch:    { label: "Twitch",    color: "#9146ff", text: "#fff" },
+  x:         { label: "X",         color: "#e7e9ea", text: "#000" },
+  instagram: { label: "Instagram", color: "#e1306c", text: "#fff" },
+  tiktok:    { label: "TikTok",    color: "#25f4ee", text: "#000" },
+  cafe:      { label: "팬카페",    color: "#03c75a", text: "#fff" },
+};
+// 방송 플랫폼(필터 버튼에 표시) — 유튜브·SNS는 필터에서 제외 (카드의 링크 버튼은 그대로 표시)
+const STREAM_PLATFORMS = ["chzzk", "soop", "twitch"];
+
+const $ = (sel) => document.querySelector(sel);
+const esc = (s) =>
+  String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* ---------- 기본 정보 ---------- */
+document.querySelectorAll("[data-site]").forEach((el) => {
+  el.textContent = SITE[el.dataset.site] ?? "";
+});
+$("#year").textContent = new Date().getFullYear();
+$("#footerInfo").textContent = SITE.footerInfo;
+$("#auditionBtn").href = SITE.auditionForm;
+$("#mailGeneral").href = `mailto:${SITE.email}`;
+$("#mailGeneral").textContent = SITE.email;
+$("#mailBiz").href = `mailto:${SITE.businessEmail}`;
+$("#mailBiz").textContent = SITE.businessEmail;
+
+$("#footerSocial").innerHTML = Object.entries(SITE.socials)
+  .map(([k, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(PLATFORMS[k]?.label ?? k)}<\/a>`)
+  .join("");
+
+/* ---------- 통계 ---------- */
+$("#stats").innerHTML = STATS.map(
+  (s) => `<div class="stat"${s.key ? ` data-key="${esc(s.key)}"` : ""}><strong>${esc(s.value)}<\/strong><span>${esc(s.label)}<\/span><\/div>`
+).join("");
+
+/* 누적 팔로워: followers.json (GitHub Actions 가 매일 갱신) 에서 합계를 불러와 표시 */
+fetch("followers.json", { cache: "no-cache" })
+  .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+  .then((d) => {
+    const box = document.querySelector('.stat[data-key="followers"]');
+    if (!box || !Number.isFinite(d.total) || d.total <= 0) return;
+    box.querySelector("strong").textContent = d.total.toLocaleString("ko-KR");
+    const t = new Date(d.updatedAt);
+    if (!isNaN(t)) {
+      const note = document.createElement("small");
+      note.className = "stat-note";
+      note.textContent = `${t.getFullYear()}.${String(t.getMonth() + 1).padStart(2, "0")}.${String(t.getDate()).padStart(2, "0")} 기준 · SOOP·CHZZK·YouTube 합산`;
+      box.appendChild(note);
+    }
+  })
+  .catch(() => {}); // 실패하면 data.js 의 기본값 유지
+
+/* ---------- 크리에이터 ---------- */
+function placeholderAvatar(name, color) {
+  const initial = esc(name.slice(-1));
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'>
+    <defs><radialGradient id='g' cx='50%' cy='35%' r='75%'>
+      <stop offset='0' stop-color='${color}' stop-opacity='.95'/>
+      <stop offset='1' stop-color='#120d2b'/><\/radialGradient><\/defs>
+    <rect width='300' height='400' fill='url(#g)'/>
+    <text x='150' y='120' font-size='46' text-anchor='middle' fill='#fff' opacity='.55'>✦<\/text>
+    <text x='150' y='265' font-size='120' font-weight='800' text-anchor='middle' fill='#fff'
+      font-family='Pretendard, sans-serif'>${initial}<\/text><\/svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+function creatorCard(c) {
+  const img = c.photo || placeholderAvatar(c.name, c.color);
+  const badges = c.platforms
+    .map((p) => {
+      const meta = PLATFORMS[p.type] ?? { label: p.type, color: "#666", text: "#fff" };
+      return `<a class="badge" href="${esc(p.url)}" target="_blank" rel="noopener"
+        style="--bg:${meta.color};--fg:${meta.text}">${esc(meta.label)}<\/a>`;
+    })
+    .join("");
+  return `
+  <article class="creator" style="--accent:${esc(c.color)}" data-platforms="${c.platforms.map((p) => p.type).join(" ")}">
+    <div class="creator-photo">
+      <img src="${esc(img)}" alt="${esc(c.name)} 프로필 이미지" loading="lazy" />
+      ${c.generation ? `<span class="gen">${esc(c.generation)}<\/span>` : ""}
+    <\/div>
+    <div class="creator-body">
+      <h3>${esc(c.name)}${c.nameEn ? ` <small>${esc(c.nameEn)}<\/small>` : ""}<\/h3>
+      ${c.intro ? `<p class="intro">${esc(c.intro)}<\/p>` : ""}
+      ${c.tags?.length ? `<div class="tags">${c.tags.map((t) => `<span>#${esc(t)}<\/span>`).join("")}<\/div>` : ""}
+      ${c.schedule ? `<p class="schedule">🗓 ${esc(c.schedule)}<\/p>` : ""}
+      <div class="badges">${badges}<\/div>
+    <\/div>
+  <\/article>`;
+}
+
+$("#creatorsGrid").innerHTML = STREAMERS.map(creatorCard).join("");
+// 사진 파일 경로가 틀렸을 때 기본 이미지로 대체
+document.querySelectorAll(".creator img").forEach((img, i) => {
+  img.addEventListener("error", () => {
+    img.src = placeholderAvatar(STREAMERS[i].name, STREAMERS[i].color);
+  }, { once: true });
+});
+
+/* 플랫폼 필터 */
+const usedPlatforms = STREAM_PLATFORMS.filter((k) => STREAMERS.some((s) => s.platforms.some((p) => p.type === k)));
+$("#filters").innerHTML =
+  `<button class="chip active" data-filter="all">전체<\/button>` +
+  usedPlatforms.map((k) => `<button class="chip" data-filter="${k}">${PLATFORMS[k].label}<\/button>`).join("");
+
+$("#filters").addEventListener("click", (e) => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  document.querySelectorAll(".chip").forEach((b) => b.classList.toggle("active", b === btn));
+  const f = btn.dataset.filter;
+  document.querySelectorAll(".creator").forEach((card) => {
+    card.hidden = f !== "all" && !card.dataset.platforms.split(" ").includes(f);
+  });
+});
+
+/* ---------- 지원 프로그램 ---------- */
+// 이모지 대신 쓸 수 있는 로고 아이콘 (data.js 에서 icon: "youtube" 처럼 사용)
+const ICONS = {
+  youtube: `<svg viewBox="0 0 28 20" role="img" aria-label="YouTube"><rect width="28" height="20" rx="5.5" fill="#ff0033"/><path d="M11.2 5.8v8.4l7.3-4.2z" fill="#fff"/><\/svg>`,
+};
+$("#servicesGrid").innerHTML = SERVICES.map(
+  (s) => `<div class="card service"><div class="icon">${ICONS[s.icon] ?? esc(s.icon)}<\/div><h3>${esc(s.title)}<\/h3><p>${esc(s.desc)}<\/p><\/div>`
+).join("");
+
+/* ---------- 협업사 ---------- */
+// 로고가 없을 때 표시할 글자: 영문은 앞 2글자(BB), 한글은 첫 글자(멜)
+const initials = (s) => (/^[A-Za-z0-9]/.test(s) ? s.replace(/\s.*/, "").slice(0, 2).toUpperCase() : s.charAt(0));
+$("#partnersGrid").innerHTML = PARTNERS.map((p) => {
+  const host = p.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  const mark = p.logo
+    ? `<div class="partner-mark has-logo${p.logoFill ? " fill" : ""}"><img src="${esc(p.logo)}" alt="${esc(p.name)} 로고" loading="lazy" /><\/div>`
+    : `<div class="partner-mark"><span>${esc(initials(p.nameEn || p.name))}<\/span><\/div>`;
+  return `
+  <a class="card partner" href="${esc(p.url)}" target="_blank" rel="noopener">
+    ${mark}
+    <div class="partner-body">
+      <p class="partner-cat">${esc(p.category)}<\/p>
+      <h3>${esc(p.name)}${p.nameEn ? ` <small>${esc(p.nameEn)}<\/small>` : ""}<\/h3>
+      <p class="partner-link">${esc(host)} <span aria-hidden="true">↗<\/span><\/p>
+    <\/div>
+  <\/a>`;
+}).join("");
+
+/* ---------- 소식 ---------- */
+$("#newsList").innerHTML = NEWS.map(
+  (n) => `<li><time>${esc(n.date)}<\/time><span class="cat">${esc(n.category)}<\/span><span class="title">${esc(n.title)}<\/span><\/li>`
+).join("");
+
+/* 소식은 4개까지 보이고, 5번째는 절반만 흐리게 보이며 나머지는 스크롤 */
+const NEWS_VISIBLE = 4;
+function fitNewsList() {
+  const list = $("#newsList");
+  const items = list.children;
+  const hasMore = items.length > NEWS_VISIBLE;
+  list.classList.toggle("has-more", hasMore);
+  if (!hasMore) { list.style.maxHeight = ""; return; }
+  const next = items[NEWS_VISIBLE]; // 5번째 항목
+  const height = next.offsetTop - list.offsetTop + next.offsetHeight / 2;
+  list.style.maxHeight = `${Math.round(height)}px`;
+  list.style.setProperty("--fade", `${Math.round(next.offsetHeight * 0.9)}px`);
+  updateNewsFade();
+}
+function updateNewsFade() {
+  const list = $("#newsList");
+  list.classList.toggle("at-end", list.scrollTop + list.clientHeight >= list.scrollHeight - 2);
+}
+$("#newsList").addEventListener("scroll", updateNewsFade, { passive: true });
+addEventListener("resize", fitNewsList);
+fitNewsList();
+document.fonts?.ready.then(fitNewsList); // 웹폰트 로드 후 높이 재계산
+
+/* ---------- 오디션 ---------- */
+$("#auditionReq").innerHTML = AUDITION.requirements.map((r) => `<li>${esc(r)}<\/li>`).join("");
+$("#auditionSteps").innerHTML = AUDITION.steps
+  .map((s, i) => `<li><span class="num">STEP ${i + 1}<\/span>${esc(s)}<\/li>`)
+  .join("");
+
+/* ---------- 영상 (videos.json → 오른쪽에서 왼쪽으로 흐르는 줄, 누르면 페이지 안에서 재생) ---------- */
+(function videos() {
+  const section = $("#videos");
+  const rowsBox = $("#videoRows");
+  const modal = $("#videoModal");
+  const frame = $("#videoFrame");
+  let lastFocus = null;
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const fmtDate = (s) => {
+    const d = new Date(s);
+    return isNaN(d) ? "" : `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
+  };
+  const card = (v) => `
+    <button type="button" class="video-card${v.short ? " short" : ""}" data-id="${esc(v.id)}" data-title="${esc(v.title)}" data-channel="${esc(v.channel)}"${v.short ? " data-short" : ""}
+      aria-label="${esc(v.channel)} - ${esc(v.title)} 재생">
+      <span class="video-thumb">
+        <img data-src="https://i.ytimg.com/vi/${esc(v.id)}/${v.short ? "hqdefault" : "mqdefault"}.jpg" alt="" decoding="async" width="320" height="180" />
+        <span class="video-play" aria-hidden="true"><\/span>
+      <\/span>
+      <span class="video-meta">
+        <span class="video-channel">${esc(v.channel)}<\/span>
+        <span class="video-title">${esc(v.title)}<\/span>
+        <span class="video-date">${fmtDate(v.publishedAt)}<\/span>
+      <\/span>
+    <\/button>`;
+
+  function render(list) {
+    // 위 줄: 롱폼, 아래 줄: 숏폼(쇼츠). 비어 있는 줄은 만들지 않음
+    const rows = [
+      { label: "롱폼", items: list.filter((v) => !v.short), cls: "" },
+      { label: "숏폼", items: list.filter((v) => v.short), cls: " shorts slow" },
+    ].filter((r) => r.items.length);
+    rowsBox.innerHTML = rows
+      .map(({ label, cls }) => `
+      <p class="video-row-label container">${label}<\/p>
+      <div class="video-row${cls}"><div class="video-track"><\/div><\/div>`)
+      .join("");
+    section.hidden = false;
+    rowsBox.querySelectorAll(".video-row").forEach((row, i) => {
+      if (reduceMotion) {
+        // 움직임 줄이기 설정: 흐르지 않고 손으로 넘겨 보기
+        row.firstElementChild.innerHTML = rows[i].items.slice(0, 40).map(card).join("");
+      } else {
+        flow(row, rows[i].items, row.classList.contains("slow") ? 32 : 45);
+      }
+    });
+  }
+
+  // 한 줄을 오른쪽→왼쪽으로 흘림. 화면에 필요한 만큼의 카드만 두고,
+  // 왼쪽으로 빠져나간 카드는 지우고 다음 영상을 오른쪽 끝에 붙여서 전체 목록을 차례로 보여줌
+  // (카드를 수백 개 한꺼번에 움직이면 브라우저가 버거워 끊기므로)
+  function flow(row, items, speed) {
+    const track = row.firstElementChild;
+    const tpl = document.createElement("template");
+    let next = 0, x = 0, last = 0, hover = false, focused = false, onScreen = true;
+
+    const fill = () => {
+      // 화면 폭 + 여유분(카드 몇 장)까지 오른쪽을 채워 둠 → 이미지가 미리 로드됨
+      const need = row.clientWidth + 900;
+      let end = track.lastElementChild ? track.lastElementChild.offsetLeft + track.lastElementChild.offsetWidth : 0;
+      while (end + x < need) {
+        tpl.innerHTML = card(items[next++ % items.length]).trim();
+        const el = track.appendChild(tpl.content.firstElementChild);
+        end = el.offsetLeft + el.offsetWidth;
+      }
+    };
+    fill();
+
+    row.addEventListener("mouseenter", () => (hover = true));
+    row.addEventListener("mouseleave", () => (hover = false));
+    row.addEventListener("focusin", (e) => (focused = e.target.matches(":focus-visible")));
+    row.addEventListener("focusout", () => (focused = false));
+    new IntersectionObserver(([en]) => (onScreen = en.isIntersecting)).observe(row);
+    window.addEventListener("resize", fill);
+
+    const tick = (t) => {
+      const dt = last ? Math.min(t - last, 100) : 0;
+      last = t;
+      if (onScreen && !hover && !focused && modal.hidden && !document.hidden) {
+        x -= (speed * dt) / 1000;
+        const first = track.firstElementChild;
+        const w = track.children[1] ? track.children[1].offsetLeft : first.offsetWidth;
+        if (-x >= w) {
+          first.remove();
+          x += w;
+          fill();
+        }
+        track.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  function open(btn) {
+    lastFocus = btn;
+    const id = btn.dataset.id;
+    frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1"
+      title="${esc(btn.dataset.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen><\/iframe>`;
+    $("#videoModalTitle").textContent = btn.dataset.title;
+    $("#videoModalChannel").textContent = btn.dataset.channel;
+    modal.classList.toggle("is-short", btn.hasAttribute("data-short"));
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+    modal.querySelector(".video-modal-close").focus();
+  }
+  function close() {
+    if (modal.hidden) return;
+    frame.innerHTML = ""; // 재생 중지
+    modal.hidden = true;
+    document.body.classList.remove("modal-open");
+    lastFocus?.focus({ preventScroll: true });
+  }
+
+  rowsBox.addEventListener("click", (e) => {
+    const btn = e.target.closest(".video-card");
+    if (btn) open(btn);
+  });
+  modal.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) close(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+
+  fetch("videos.json", { cache: "no-cache" })
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((d) => { if (Array.isArray(d.videos) && d.videos.length) render(d.videos); })
+    .catch(() => {}); // 목록이 없으면 섹션을 숨긴 채로 둠
+})();
+
+/* ---------- 모바일 메뉴 / 헤더 ---------- */
+$("#navToggle").addEventListener("click", () => $("#navLinks").classList.toggle("open"));
+$("#navLinks").addEventListener("click", (e) => {
+  if (e.target.tagName === "A") $("#navLinks").classList.remove("open");
+});
+window.addEventListener("scroll", () => $("#nav").classList.toggle("scrolled", window.scrollY > 20), { passive: true });
+
+/* ---------- 등장 애니메이션 ---------- */
+const io = new IntersectionObserver(
+  (entries) => entries.forEach((en) => en.isIntersecting && (en.target.classList.add("in"), io.unobserve(en.target))),
+  { threshold: 0.1 }
+);
+document.querySelectorAll(".section h2, .creator, .card, .stat, .news-list, .steps li").forEach((el) => {
+  el.classList.add("reveal");
+  io.observe(el);
+});
+
+/* ---------- 별 배경 ---------- */
+(function starfield() {
+  const cv = $("#starfield");
+  const ctx = cv.getContext("2d");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let stars = [];
+  function resize() {
+    cv.width = innerWidth * devicePixelRatio;
+    cv.height = innerHeight * devicePixelRatio;
+    const n = Math.min(220, Math.floor((innerWidth * innerHeight) / 7000));
+    stars = Array.from({ length: n }, () => ({
+      x: Math.random() * cv.width,
+      y: Math.random() * cv.height,
+      r: (Math.random() * 1.3 + 0.3) * devicePixelRatio,
+      p: Math.random() * Math.PI * 2,
+      s: Math.random() * 0.02 + 0.005,
+      // 대부분 흰 별, 일부는 로고 색(하늘색/라벤더)
+      c: Math.random() < 0.75 ? "#ffffff" : Math.random() < 0.5 ? "#97caf5" : "#c19bf8",
+    }));
+  }
+  function draw() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    for (const st of stars) {
+      st.p += st.s;
+      ctx.globalAlpha = 0.35 + Math.sin(st.p) * 0.35;
+      ctx.fillStyle = st.c;
+      ctx.beginPath();
+      ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  addEventListener("resize", resize);
+  resize();
+  draw();
+})();
+
+</script>
+  <script>
+// 샘플: 가린 영역은 클릭·키보드 이동 불가, 모든 바깥 링크는 눌러도 이동하지 않음
+(function () {
+  ["#newsList", "#partnersGrid", "#videoRows"].forEach(function (s) {
+    var el = document.querySelector(s); if (el) { el.classList.add("sample-mask"); el.inert = true; }
+  });
+  document.querySelectorAll(".contact .mail").forEach(function (el) { el.classList.add("sample-blur"); el.inert = true; });
+  function lock() {
+    document.querySelectorAll("a[href]").forEach(function (a) {
+      var h = a.getAttribute("href");
+      if (h === "#" || h.charAt(0) !== "#") {
+        a.setAttribute("href", "javascript:void(0)"); a.removeAttribute("target"); a.setAttribute("aria-disabled", "true"); a.style.cursor = "default";
+      }
+    });
+  }
+  lock();
+  window.addEventListener("load", lock);
+})();
+</script>
+</body>
+</html>
